@@ -1127,7 +1127,9 @@ export const SCHEDULE: Game[] = [
     "homeTeamId": "w_kraken",
     "awayTeamId": "w_timbits",
     "location": "Centre Sportif Delson",
-    "status": "scheduled"
+    "status": "played",
+    "homeScore": 3,
+    "awayScore": 8
   },
   {
     "id": "g_w_26",
@@ -16631,6 +16633,243 @@ export const GAME_RECAPS: Record<string, GameRecapData> = {
       "p_jeremie_robert_sub": "362",
       "p_vincent_morneau_sub": "0",
       "p_stephe_goedike_sub": "3"
+    }
+  },
+  "g_w_25": {
+    "gameId": "g_w_25",
+    "events": [
+      {
+        "id": "e_g_w_25_p1",
+        "type": "penalty",
+        "period": 1,
+        "time": "01:30",
+        "teamId": "w_kraken",
+        "player": "p_nicholas_giacalone_178004",
+        "details": "tripping",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_25_g1",
+        "type": "goal",
+        "period": 1,
+        "time": "03:00",
+        "teamId": "w_timbits",
+        "player": "w_p_raphael_rivet",
+        "assist": "w_p_etienne_routhier",
+        "assist2": "w_p_jacob_fournier",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_25_p2",
+        "type": "penalty",
+        "period": 1,
+        "time": "04:00",
+        "teamId": "w_timbits",
+        "player": "w_p_vincent_robert",
+        "details": "interference",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_25_g2",
+        "type": "goal",
+        "period": 1,
+        "time": "06:00",
+        "teamId": "w_timbits",
+        "player": "p_1778475181683",
+        "assist": "p_1767082323831",
+        "assist2": "w_p_jacob_fournier",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_25_g3",
+        "type": "goal",
+        "period": 2,
+        "time": "03:00",
+        "teamId": "w_timbits",
+        "player": "w_p_francois_fontaine",
+        "assist": "w_p_jacob_fournier",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_25_g4",
+        "type": "goal",
+        "period": 2,
+        "time": "06:50",
+        "teamId": "w_kraken",
+        "player": "p_vincent_morneau_sub",
+        "assist": "w_p_thomas_burton",
+        "assist2": "w_p_arjun_srivastava",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_25_g5",
+        "type": "goal",
+        "period": 2,
+        "time": "12:20",
+        "teamId": "w_timbits",
+        "player": "w_p_etienne_routhier",
+        "assist": "p_1767082323831",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_25_g6",
+        "type": "goal",
+        "period": 2,
+        "time": "15:00",
+        "teamId": "w_kraken",
+        "player": "w_p_giustino_porco",
+        "assist": "w_p_jacob_lacombe",
+        "assist2": "p_vincent_morneau_sub",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_25_g7",
+        "type": "goal",
+        "period": 3,
+        "time": "02:20",
+        "teamId": "w_timbits",
+        "player": "p_1778475181683",
+        "assist": "p_1767082323831",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_25_g8",
+        "type": "goal",
+        "period": 3,
+        "time": "06:30",
+        "teamId": "w_timbits",
+        "player": "p_1778475181683",
+        "assist": "p_1767082323831",
+        "assist2": "",
+        "details": "Hat Trick"
+      },
+      {
+        "id": "e_g_w_25_p3",
+        "type": "penalty",
+        "period": 3,
+        "time": "08:30",
+        "teamId": "w_timbits",
+        "player": "p_1767082323831",
+        "details": "tripping",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_25_g9",
+        "type": "goal",
+        "period": 3,
+        "time": "11:00",
+        "teamId": "w_timbits",
+        "player": "p_1767082323831",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_25_g10",
+        "type": "goal",
+        "period": 3,
+        "time": "12:00",
+        "teamId": "w_timbits",
+        "player": "w_p_raphael_rivet",
+        "assist": "p_1767082323831",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_25_g11",
+        "type": "goal",
+        "period": 3,
+        "time": "15:45",
+        "teamId": "w_kraken",
+        "player": "p_vincent_morneau_sub",
+        "assist": "w_p_thomas_desveaux",
+        "assist2": "",
+        "details": ""
+      }
+    ],
+    "goalieStats": {
+      "homeGoalie": {
+        "playerId": "goalie_ephram_labonville_177914",
+        "shotsFaced": 24,
+        "goalsAgainst": 8,
+        "saves": 16
+      },
+      "awayGoalie": {
+        "playerId": "goalie_1767082104234",
+        "shotsFaced": 40,
+        "goalsAgainst": 3,
+        "saves": 37
+      }
+    },
+    "roster": {
+      "homePlayers": [
+        "goalie_ephram_labonville_177914",
+        "p3",
+        "w_p_ben_siegl",
+        "w_p_thomas_burton",
+        "w_p_evan_getty",
+        "w_p_thomas_desveaux",
+        "w_p_jacob_lacombe",
+        "w_p_arjun_srivastava",
+        "w_p_giustino_porco",
+        "p_nicholas_giacalone_178004",
+        "p_vincent_morneau_sub"
+      ],
+      "awayPlayers": [
+        "goalie_1767082104234",
+        "w_p_etienne_routhier",
+        "w_p_jacob_fournier",
+        "w_p_francois_fontaine",
+        "w_p_antoine_bertrand",
+        "w_p_raphael_rivet",
+        "p_1767082323831",
+        "p_1778475181683",
+        "w_p_vincent_robert",
+        "p_nicolas_primiani_sub"
+      ]
+    },
+    "absentPlayers": {
+      "homePlayers": [
+        "p_joshua_sylvain",
+        "p4"
+      ],
+      "awayPlayers": [
+        "w_p_antoine_perreault",
+        "w_p_benjamin_sasseville",
+        "w_p_jean_christophe_malo_pepin",
+        "p_1771962941457"
+      ]
+    },
+    "shots": {
+      "home": 40,
+      "away": 24
+    },
+    "referees": [
+      "Nathan Auclair"
+    ],
+    "playerNumbers": {
+      "p3": "43",
+      "w_p_ben_siegl": "11",
+      "w_p_thomas_burton": "98",
+      "w_p_evan_getty": "8",
+      "w_p_thomas_desveaux": "17",
+      "w_p_jacob_lacombe": "19",
+      "w_p_arjun_srivastava": "29",
+      "w_p_giustino_porco": "0",
+      "p_nicholas_giacalone_178004": "18",
+      "p_vincent_morneau_sub": "10",
+      "w_p_etienne_routhier": "44",
+      "w_p_jacob_fournier": "66",
+      "w_p_francois_fontaine": "6",
+      "w_p_antoine_bertrand": "2",
+      "w_p_raphael_rivet": "55",
+      "p_1767082323831": "4",
+      "p_1778475181683": "3",
+      "w_p_vincent_robert": "37",
+      "p_nicolas_primiani_sub": "0"
     }
   }
 };
