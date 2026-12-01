@@ -75,7 +75,7 @@ export const SportsFooter: React.FC = () => {
             {/* Social icons */}
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://www.instagram.com/nextgenhockeyleague/"
+                href="https://www.instagram.com/nextgensportsmtl?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw%3D%3D"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-gray-400 hover:text-amber-400 hover:border-amber-500/40 transition-colors"
@@ -84,7 +84,7 @@ export const SportsFooter: React.FC = () => {
                 <Instagram size={18} />
               </a>
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/nextgensportsmtl?mibextid=wwXIfr&rdid=VrdpbhLBUyUDlFbz&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19kqdhogxT%2F%3Fmibextid%3DwwXIfr#"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-gray-400 hover:text-amber-400 hover:border-amber-500/40 transition-colors"

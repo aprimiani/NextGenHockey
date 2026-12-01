@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
           </span>
           <div className="flex items-center space-x-3">
             <a 
-              href="https://www.facebook.com/profile.php?id=61585603577509" 
+              href="https://www.facebook.com/nextgensportsmtl?mibextid=wwXIfr&rdid=VrdpbhLBUyUDlFbz&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19kqdhogxT%2F%3Fmibextid%3DwwXIfr#" 
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label="Facebook page"
@@ -26,7 +26,7 @@ const Footer: React.FC = () => {
               <Facebook className="h-5 w-5" />
             </a>
             <a 
-              href="https://www.instagram.com/nxtgenhky/#" 
+              href="https://www.instagram.com/nextgensportsmtl?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw%3D%3D" 
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label="Instagram profile"

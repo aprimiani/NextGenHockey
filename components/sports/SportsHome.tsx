@@ -12,7 +12,8 @@ import {
   Flame, 
   ChevronRight,
   ExternalLink,
-  Sparkles
+  Instagram,
+  Facebook
 } from 'lucide-react';
 import { NextGenSportsLogo } from '../logos/NextGenSportsLogo';
 import { NextGenHockeyLogo } from '../logos/NextGenHockeyLogo';
@@ -149,12 +150,29 @@ export const SportsHome: React.FC = () => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
-            {/* Organization Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-amber-500/30 text-xs font-black uppercase tracking-widest text-amber-400 mb-8 shadow-lg shadow-black/60">
-              <Sparkles size={14} className="text-amber-400" />
-              <span>{t.sportsHero.badge}</span>
-              <span className="text-zinc-600">•</span>
-              <span className="text-gray-300">Hockey & Soccer</span>
+            {/* Follow Our Socials Bar */}
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-zinc-900/95 border border-amber-500/35 text-xs font-black uppercase tracking-widest text-amber-400 mb-8 shadow-lg shadow-black/60">
+              <span>{language === 'fr' ? 'Suivez nos réseaux !' : 'Follow our socials!'}</span>
+              <div className="flex items-center gap-1.5 pl-2 border-l border-zinc-700/80">
+                <a
+                  href="https://www.instagram.com/nextgensportsmtl?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-8 h-8 rounded-full bg-zinc-800/90 border border-zinc-700/80 flex items-center justify-center text-gray-200 hover:text-pink-400 hover:border-pink-400/60 hover:bg-pink-500/15 hover:scale-105 transition-all duration-200"
+                >
+                  <Instagram size={16} />
+                </a>
+                <a
+                  href="https://www.facebook.com/nextgensportsmtl?mibextid=wwXIfr&rdid=VrdpbhLBUyUDlFbz&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19kqdhogxT%2F%3Fmibextid%3DwwXIfr#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-8 h-8 rounded-full bg-zinc-800/90 border border-zinc-700/80 flex items-center justify-center text-gray-200 hover:text-[#1877F2] hover:border-[#1877F2]/60 hover:bg-[#1877F2]/15 hover:scale-105 transition-all duration-200"
+                >
+                  <Facebook size={16} />
+                </a>
+              </div>
             </div>
 
             {/* Central Official NextGen Sports Logo */}

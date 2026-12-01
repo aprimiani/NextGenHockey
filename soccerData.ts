@@ -1555,8 +1555,8 @@ export const SOCCER_RULES: SoccerRuleCategory[] = [
       {
         en: 'A minimum of **5 players, including the goalkeeper**, is required to start an official match.',
         fr: 'Un minimum de **5 joueurs, incluant le gardien de but**, est obligatoire pour débuter un match officiel.',
-        detailEn: 'A **10-minute grace period** is granted before a forfeit (default loss **3-0**) is recorded.',
-        detailFr: 'Un délai de grâce de **10 minutes** est accordé avant qu\'un forfait (défaite par défaut **3-0**) ne soit enregistré.'
+        detailEn: 'A **10-minute grace period** is granted before a forfeit (default loss **3-0**) is recorded. Note: After the warm-up period, if a team is not ready to play, a **yellow card** is given (**4-minute penalty, 1 man out**).',
+        detailFr: 'Un délai de grâce de **10 minutes** est accordé avant qu\'un forfait (défaite par défaut **3-0**) ne soit enregistré. Note : Après la période d\'échauffement, si une équipe n\'est pas prête à jouer, un **carton jaune** est donné (**pénalité de 4 minutes, 1 joueur en moins**).'
       }
     ]
   },
@@ -1758,8 +1758,8 @@ export const SOCCER_RULES: SoccerRuleCategory[] = [
         badgeType: 'lime',
         en: 'Players must have played in **at least 3 regular season games** to participate in the playoffs.',
         fr: 'Les joueurs doivent avoir disputé **au moins 3 matchs de saison régulière** pour participer aux séries éliminatoires.',
-        detailEn: 'The league reserves the right to verify player eligibility before or during the playoffs.',
-        detailFr: 'La ligue se réserve le droit de vérifier l\'admissibilité de tout joueur avant ou pendant les séries éliminatoires.'
+        detailEn: 'Only **substitutes approved by the league and disclosed before games** are allowed to play in the playoffs. The league reserves the right to verify player eligibility before or during the playoffs.',
+        detailFr: 'Seuls les **substituts autorisés par la ligue et déclarés avant les matchs** sont autorisés à jouer en séries éliminatoires. La ligue se réserve le droit de vérifier l\'admissibilité de tout joueur avant ou pendant les séries éliminatoires.'
       }
     ]
   },
