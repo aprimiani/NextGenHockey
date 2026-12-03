@@ -334,7 +334,7 @@ const Standings: React.FC = () => {
         const winterTeam = g.seasonTeamIds?.['winter_2026_2027'] || g.teamId;
         const winterSecondary = g.seasonSecondaryTeamIds?.['winter_2026_2027'] || [];
 
-        let gp = 0, wins = 0, losses = 0, draws = 0, saves = 0, shotsAgainst = 0, goalsAgainst = 0, shutouts = 0;
+        let gp = 0, wins = 0, losses = 0, draws = 0, otLosses = 0, saves = 0, shotsAgainst = 0, goalsAgainst = 0, shutouts = 0;
         const playedWinterGames = schedule.filter(gm => gm.status === 'played' && (gm.homeTeamId.startsWith('w_') || gm.awayTeamId.startsWith('w_')));
         playedWinterGames.forEach(gm => {
           const recap = gameRecaps[gm.id];
@@ -348,11 +348,15 @@ const Standings: React.FC = () => {
                 shotsAgainst += stats.shotsFaced || 0;
                 goalsAgainst += stats.goalsAgainst || 0;
                 saves += stats.saves || 0;
+                const isOT = gm.ending === 'ot' || gm.ending === 'so' || gm.isOvertime || gm.isShootout;
                 const myScore = isHomeG ? gm.homeScore : gm.awayScore;
                 const oppScore = isHomeG ? gm.awayScore : gm.homeScore;
                 if (myScore !== undefined && oppScore !== undefined) {
                   if (myScore > oppScore) wins++;
-                  else if (myScore < oppScore) losses++;
+                  else if (myScore < oppScore) {
+                    if (isOT) otLosses++;
+                    else losses++;
+                  }
                   else draws++;
                 }
                 if ((stats.goalsAgainst || 0) === 0 && (stats.shotsFaced || 0) > 0) shutouts++;
@@ -369,6 +373,7 @@ const Standings: React.FC = () => {
           wins,
           losses,
           draws,
+          otLosses,
           saves,
           shotsAgainst,
           goalsAgainst,
@@ -2096,7 +2101,7 @@ const Standings: React.FC = () => {
                                <span>{renderTeamName(goalie.teamId)}{goalie.secondaryTeamIds && goalie.secondaryTeamIds.length > 0 ? ` + ${goalie.secondaryTeamIds.length}` : ''}</span>
                            </td>
                            <td className="px-1.5 md:px-4 py-2.5 text-xs md:text-[15px] text-center text-gray-400 whitespace-nowrap">{goalie.gp}</td>
-                           <td className="px-1.5 md:px-4 py-2.5 text-xs md:text-[15px] text-center text-gray-300 font-mono whitespace-nowrap">{goalie.wins}-{goalie.losses}-{goalie.draws}</td>
+                           <td className="px-1.5 md:px-4 py-2.5 text-xs md:text-[15px] text-center text-gray-300 font-mono whitespace-nowrap" title={selectedSeason === 'winter_2026_2027' ? 'W-L-OTL' : 'W-L-T'}>{goalie.wins}-{goalie.losses}-{selectedSeason === 'winter_2026_2027' ? (goalie.otLosses ?? 0) : goalie.draws}</td>
                            <td className="px-1.5 md:px-4 py-2.5 text-xs md:text-[15px] text-center text-gray-300 font-mono whitespace-nowrap">{gaa}</td>
                            <td className="px-1.5 md:px-4 py-2.5 text-xs md:text-[15px] text-center font-bold text-ng-light-blue bg-ng-light-blue/10 whitespace-nowrap">{svPct}</td>
                            <td className="px-1.5 md:px-4 py-2.5 text-xs md:text-[15px] text-center text-gray-300 font-mono whitespace-nowrap">{goalie.shutouts || 0}</td>
@@ -2287,7 +2292,7 @@ const Standings: React.FC = () => {
                                         </button>
                                       </td>
                                       <td className="px-3 md:px-4 py-3 text-sm text-center text-gray-400 whitespace-nowrap">{g.gp}</td>
-                                      <td className="hidden sm:table-cell px-3 md:px-4 py-3 text-sm text-center text-gray-300 font-mono text-[10px] whitespace-nowrap">{g.wins}-{g.losses}-{g.draws}</td>
+                                      <td className="hidden sm:table-cell px-3 md:px-4 py-3 text-sm text-center text-gray-300 font-mono text-[10px] whitespace-nowrap">{g.wins}-{g.losses}-{selectedSeason === 'winter_2026_2027' ? (g.otLosses ?? 0) : g.draws}</td>
                                       <td className="px-3 md:px-4 py-3 text-sm text-center text-gray-300 font-mono italic whitespace-nowrap">{gaa}</td>
                                       <td className="px-3 md:px-4 py-3 text-sm text-center font-black text-ng-light-blue whitespace-nowrap">{svPct}</td>
                                       <td className="px-3 md:px-4 py-3 text-sm text-center text-gray-300 font-mono whitespace-nowrap">{g.shutouts || 0}</td>
@@ -2643,10 +2648,11 @@ const Standings: React.FC = () => {
           const myScore = isHome ? g.homeScore : g.awayScore;
           const oppScore = isHome ? g.awayScore : g.homeScore;
           
+          const isOT = g.ending === 'ot' || g.ending === 'so' || g.isOvertime || g.isShootout;
           let result = "D";
           if (myScore !== undefined && oppScore !== undefined) {
             if (myScore > oppScore) result = "W";
-            else if (myScore < oppScore) result = "L";
+            else if (myScore < oppScore) result = isOT ? "OTL" : "L";
           }
           
           const shotsAgainst = stats?.shotsFaced || 0;
@@ -2978,7 +2984,7 @@ const Standings: React.FC = () => {
                                         </td>
                                         <td className="py-2.5 px-2 text-center">
                                           <div className="flex flex-col items-center">
-                                            <span className={`text-[9px] font-black px-1.5 py-0.5 rounded ${result === "W" ? "bg-green-500/20 text-green-400" : (result === "L" ? "bg-red-500/20 text-red-400" : "bg-gray-500/20 text-gray-400")}`}>{result}</span>
+                                            <span className={`text-[9px] font-black px-1.5 py-0.5 rounded ${result === "W" ? "bg-green-500/20 text-green-400" : (result === "L" ? "bg-red-500/20 text-red-400" : (result === "OTL" ? "bg-amber-500/20 text-amber-400" : "bg-gray-500/20 text-gray-400"))}`}>{result}</span>
                                             <span className="text-[9px] text-gray-500 font-mono font-semibold mt-0.5">{score}</span>
                                           </div>
                                         </td>
@@ -3170,7 +3176,7 @@ const Standings: React.FC = () => {
                                         </div>
                                       </td>
                                       <td className="py-3 px-2 text-center font-mono text-gray-200">{winterG ? winterG.gp : 0}</td>
-                                      <td className="py-3 px-2 text-center font-mono text-gray-200">{winterG ? `${winterG.wins}-${winterG.losses}-${winterG.draws}` : '0-0-0'}</td>
+                                      <td className="py-3 px-2 text-center font-mono text-gray-200">{winterG ? `${winterG.wins}-${winterG.losses}-${winterG.otLosses ?? 0}` : '0-0-0'}</td>
                                       <td className="py-3 px-2 text-center font-mono text-gray-200">{winterG ? winterG.shotsAgainst : 0}</td>
                                       <td className="py-3 px-2 text-center font-mono text-red-400">{winterG ? winterG.goalsAgainst : 0}</td>
                                       <td className="py-3 px-2 text-center font-mono font-black text-orange-400">{wSv}</td>

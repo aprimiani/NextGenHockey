@@ -73,6 +73,7 @@ export interface GoalieStats {
   wins: number;
   losses: number;
   draws: number;
+  otLosses?: number;
   saves: number; // Calculated: shotsAgainst - goalsAgainst
   shotsAgainst: number;
   goalsAgainst: number;
