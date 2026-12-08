@@ -1151,7 +1151,9 @@ export const SCHEDULE: Game[] = [
     "homeTeamId": "w_timbits",
     "awayTeamId": "w_bots",
     "location": "Centre Sportif Delson",
-    "status": "scheduled"
+    "status": "played",
+    "homeScore": 5,
+    "awayScore": 9
   },
   {
     "id": "g_w_28",
@@ -1820,6 +1822,14 @@ export const ALL_PLAYERS: PlayerStats[] = [
     "id": "p_1773774483853",
     "name": "Marc-Antoine Gamelin",
     "teamId": "4",
+    "seasonTeamIds": {
+      "winter_2026_2027": "sub"
+    },
+    "seasonSecondaryTeamIds": {
+      "winter_2026_2027": [
+        "w_bots"
+      ]
+    },
     "gp": 12,
     "goals": 9,
     "assists": 13,
@@ -3012,11 +3022,10 @@ export const ALL_PLAYERS: PlayerStats[] = [
     "assists": 0,
     "points": 0,
     "seasonTeamIds": {
-      "winter_2026_2027": "sub"
+      "winter_2026_2027": "w_seamen"
     },
     "seasonSecondaryTeamIds": {
       "winter_2026_2027": [
-        "w_seamen",
         "w_bots"
       ]
     }
@@ -3857,6 +3866,23 @@ export const ALL_PLAYERS: PlayerStats[] = [
     "goals": 0,
     "assists": 1,
     "points": 1
+  },
+  {
+    "id": "p_jules_bergeron_sub",
+    "name": "Jules Bergeron",
+    "teamId": "sub",
+    "seasonTeamIds": {
+      "winter_2026_2027": "sub"
+    },
+    "seasonSecondaryTeamIds": {
+      "winter_2026_2027": [
+        "w_bots"
+      ]
+    },
+    "gp": 1,
+    "goals": 0,
+    "assists": 0,
+    "points": 0
   }
 ];
 
@@ -17078,6 +17104,251 @@ export const GAME_RECAPS: Record<string, GameRecapData> = {
       "p1": "94",
       "p_nicolas_primiani_sub": "13",
       "p_1778425131558": "1"
+    }
+  },
+  "g_w_27": {
+    "gameId": "g_w_27",
+    "events": [
+      {
+        "id": "e_g_w_27_g1",
+        "type": "goal",
+        "period": 1,
+        "time": "02:00",
+        "teamId": "w_timbits",
+        "player": "p_1767082323831",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_27_g2",
+        "type": "goal",
+        "period": 1,
+        "time": "04:45",
+        "teamId": "w_timbits",
+        "player": "p_1767082323831",
+        "assist": "p_1778475181683",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_27_g3",
+        "type": "goal",
+        "period": 1,
+        "time": "09:30",
+        "teamId": "w_bots",
+        "player": "p1",
+        "assist": "p3",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_27_g4",
+        "type": "goal",
+        "period": 1,
+        "time": "14:00",
+        "teamId": "w_timbits",
+        "player": "p_1767082323831",
+        "assist": "",
+        "assist2": "",
+        "details": "Hat Trick"
+      },
+      {
+        "id": "e_g_w_27_g5",
+        "type": "goal",
+        "period": 2,
+        "time": "02:20",
+        "teamId": "w_timbits",
+        "player": "w_p_jacob_fournier",
+        "assist": "p_1773774485424",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_27_g6",
+        "type": "goal",
+        "period": 2,
+        "time": "12:30",
+        "teamId": "w_bots",
+        "player": "p_1773774483853",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_27_g7",
+        "type": "goal",
+        "period": 2,
+        "time": "13:30",
+        "teamId": "w_bots",
+        "player": "p_1775579857302",
+        "assist": "p1",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_27_g8",
+        "type": "goal",
+        "period": 2,
+        "time": "15:30",
+        "teamId": "w_bots",
+        "player": "p_1775582149892",
+        "assist": "p_1767082310061",
+        "assist2": "p_1775579857302",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_27_g9",
+        "type": "goal",
+        "period": 3,
+        "time": "03:10",
+        "teamId": "w_bots",
+        "player": "p_1775582149892",
+        "assist": "p_1767082310061",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_27_g10",
+        "type": "goal",
+        "period": 3,
+        "time": "06:05",
+        "teamId": "w_bots",
+        "player": "p1",
+        "assist": "p3",
+        "assist2": "p4",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_27_g11",
+        "type": "goal",
+        "period": 3,
+        "time": "07:45",
+        "teamId": "w_bots",
+        "player": "p_1773774483853",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_27_g12",
+        "type": "goal",
+        "period": 3,
+        "time": "09:50",
+        "teamId": "w_timbits",
+        "player": "w_p_jacob_fournier",
+        "assist": "p_1767082323831",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_27_g13",
+        "type": "goal",
+        "period": 3,
+        "time": "13:15",
+        "teamId": "w_bots",
+        "player": "p_1775579857302",
+        "assist": "p_1767082310061",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_27_g14",
+        "type": "goal",
+        "period": 3,
+        "time": "14:40",
+        "teamId": "w_bots",
+        "player": "p4",
+        "assist": "p_1773774483853",
+        "assist2": "",
+        "details": ""
+      }
+    ],
+    "goalieStats": {
+      "homeGoalie": {
+        "playerId": "goalie_1767082104234",
+        "shotsFaced": 49,
+        "goalsAgainst": 9,
+        "saves": 40
+      },
+      "awayGoalie": {
+        "playerId": "goalie_1775582169664",
+        "shotsFaced": 32,
+        "goalsAgainst": 5,
+        "saves": 27
+      }
+    },
+    "roster": {
+      "homePlayers": [
+        "goalie_1767082104234",
+        "w_p_antoine_perreault",
+        "w_p_jacob_fournier",
+        "w_p_francois_fontaine",
+        "w_p_antoine_bertrand",
+        "w_p_raphael_rivet",
+        "p_1767082323831",
+        "p_1778475181683",
+        "p_ben_carr_sub",
+        "p_1773774486160",
+        "p_1773774485424"
+      ],
+      "awayPlayers": [
+        "goalie_1775582169664",
+        "p_1767082310061",
+        "p_1775579857302",
+        "p3",
+        "p4",
+        "p_1775580097968",
+        "p_1775582149892",
+        "p1",
+        "p_nicolas_primiani_sub",
+        "p_jules_bergeron_sub",
+        "p_1773774483853"
+      ]
+    },
+    "absentPlayers": {
+      "homePlayers": [
+        "w_p_etienne_routhier",
+        "w_p_benjamin_sasseville",
+        "w_p_jean_christophe_malo_pepin",
+        "w_p_vincent_robert",
+        "p_1771962941457"
+      ],
+      "awayPlayers": [
+        "p_1767082302464",
+        "p2",
+        "p_1767082317648"
+      ]
+    },
+    "shots": {
+      "home": 32,
+      "away": 49
+    },
+    "referees": [
+      "Thomas Burton"
+    ],
+    "playerNumbers": {
+      "w_p_antoine_perreault": "44",
+      "w_p_jacob_fournier": "66",
+      "w_p_francois_fontaine": "6",
+      "w_p_antoine_bertrand": "2",
+      "w_p_raphael_rivet": "55",
+      "p_1767082323831": "4",
+      "p_1778475181683": "3",
+      "p_ben_carr_sub": "7",
+      "p_1773774486160": "9",
+      "p_1773774485424": "67",
+      "goalie_1775582169664": "29",
+      "p_1767082310061": "55",
+      "p_1775579857302": "76",
+      "p3": "43",
+      "p4": "13",
+      "p_1775580097968": "40",
+      "p_1775582149892": "19",
+      "p1": "94",
+      "p_nicolas_primiani_sub": "15",
+      "p_jules_bergeron_sub": "1",
+      "p_1773774483853": "11"
     }
   }
 };
