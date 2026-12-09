@@ -1162,7 +1162,11 @@ export const SCHEDULE: Game[] = [
     "homeTeamId": "w_seamen",
     "awayTeamId": "w_kraken",
     "location": "Centre Sportif Delson",
-    "status": "scheduled"
+    "status": "played",
+    "homeScore": 4,
+    "awayScore": 3,
+    "isOvertime": true,
+    "ending": "ot"
   },
   {
     "id": "g_w_29",
@@ -3883,6 +3887,40 @@ export const ALL_PLAYERS: PlayerStats[] = [
     "goals": 0,
     "assists": 0,
     "points": 0
+  },
+  {
+    "id": "p_vincent_lavigne_sub",
+    "name": "Vincent Lavigne",
+    "teamId": "sub",
+    "seasonTeamIds": {
+      "winter_2026_2027": "sub"
+    },
+    "seasonSecondaryTeamIds": {
+      "winter_2026_2027": [
+        "w_kraken"
+      ]
+    },
+    "gp": 1,
+    "goals": 0,
+    "assists": 2,
+    "points": 2
+  },
+  {
+    "id": "p_christopher_vanderzon_sub",
+    "name": "Christopher Vanderzon",
+    "teamId": "sub",
+    "seasonTeamIds": {
+      "winter_2026_2027": "sub"
+    },
+    "seasonSecondaryTeamIds": {
+      "winter_2026_2027": [
+        "w_seamen"
+      ]
+    },
+    "gp": 1,
+    "goals": 0,
+    "assists": 1,
+    "points": 1
   }
 ];
 
@@ -14766,7 +14804,7 @@ export const GAME_RECAPS: Record<string, GameRecapData> = {
         "id": "e_g_w_15_g7",
         "type": "goal",
         "period": 4,
-        "time": "15:01",
+        "time": "04:01",
         "teamId": "w_bots",
         "player": "p_1775579857302",
         "assist": "p_1767082317648",
@@ -17017,7 +17055,7 @@ export const GAME_RECAPS: Record<string, GameRecapData> = {
         "id": "e_g_w_26_g9",
         "type": "goal",
         "period": 4,
-        "time": "13:35",
+        "time": "02:35",
         "teamId": "w_seamen",
         "player": "w_p_brendan_walsh",
         "assist": "w_p_noah_bonspille",
@@ -17349,6 +17387,184 @@ export const GAME_RECAPS: Record<string, GameRecapData> = {
       "p_nicolas_primiani_sub": "15",
       "p_jules_bergeron_sub": "1",
       "p_1773774483853": "11"
+    }
+  },
+  "g_w_28": {
+    "gameId": "g_w_28",
+    "events": [
+      {
+        "id": "e_g_w_28_g1",
+        "type": "goal",
+        "period": 1,
+        "time": "01:10",
+        "teamId": "w_kraken",
+        "player": "p_vincent_morneau_sub",
+        "assist": "p_vincent_lavigne_sub",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_28_g2",
+        "type": "goal",
+        "period": 1,
+        "time": "08:00",
+        "teamId": "w_kraken",
+        "player": "w_p_ben_siegl",
+        "assist": "w_p_arjun_srivastava",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_28_g3",
+        "type": "goal",
+        "period": 1,
+        "time": "10:55",
+        "teamId": "w_seamen",
+        "player": "w_p_owen_dunn",
+        "assist": "p_christopher_vanderzon_sub",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_28_g4",
+        "type": "goal",
+        "period": 1,
+        "time": "14:30",
+        "teamId": "w_kraken",
+        "player": "p_vincent_morneau_sub",
+        "assist": "p_vincent_lavigne_sub",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_28_g5",
+        "type": "goal",
+        "period": 3,
+        "time": "02:35",
+        "teamId": "w_seamen",
+        "player": "w_p_owen_dunn",
+        "assist": "p_ethan_black_sub",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_28_p1",
+        "type": "penalty",
+        "period": 3,
+        "time": "04:30",
+        "teamId": "w_seamen",
+        "player": "p_christopher_vanderzon_sub",
+        "details": "roughing",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_28_g6",
+        "type": "goal",
+        "period": 3,
+        "time": "15:45",
+        "teamId": "w_seamen",
+        "player": "w_p_noah_bonspille",
+        "assist": "w_p_brendan_walsh",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_28_g7",
+        "type": "goal",
+        "period": 4,
+        "time": "00:45",
+        "teamId": "w_seamen",
+        "player": "w_p_noah_bonspille",
+        "assist": "w_p_brendan_walsh",
+        "assist2": "",
+        "details": "OT Winner"
+      }
+    ],
+    "goalieStats": {
+      "homeGoalie": {
+        "playerId": "goalie_adam_rizk",
+        "shotsFaced": 23,
+        "goalsAgainst": 3,
+        "saves": 20
+      },
+      "awayGoalie": {
+        "playerId": "goalie_elliot_lavoie_sub",
+        "shotsFaced": 38,
+        "goalsAgainst": 4,
+        "saves": 34
+      }
+    },
+    "roster": {
+      "homePlayers": [
+        "goalie_adam_rizk",
+        "p_dylan_molinaro_sub",
+        "p_ethan_black_sub",
+        "w_p_brendan_walsh",
+        "w_p_noah_goyens",
+        "w_p_william_goyens",
+        "w_p_noah_bonspille",
+        "w_p_alexandre_derome",
+        "w_p_devin_menary",
+        "w_p_owen_dunn",
+        "p_christopher_vanderzon_sub"
+      ],
+      "awayPlayers": [
+        "goalie_elliot_lavoie_sub",
+        "p3",
+        "w_p_ben_siegl",
+        "p_joshua_sylvain",
+        "w_p_jacob_lacombe",
+        "w_p_arjun_srivastava",
+        "w_p_giustino_porco",
+        "p4",
+        "p_nicholas_giacalone_178004",
+        "p_marco_cote_sub",
+        "p_vincent_morneau_sub",
+        "p_vincent_lavigne_sub"
+      ]
+    },
+    "absentPlayers": {
+      "homePlayers": [
+        "w_p_olivier_sylvain"
+      ],
+      "awayPlayers": [
+        "goalie_ephram_labonville_177914",
+        "w_p_thomas_burton",
+        "w_p_evan_getty",
+        "w_p_thomas_desveaux"
+      ]
+    },
+    "shots": {
+      "home": 38,
+      "away": 23
+    },
+    "referees": [
+      "Nathan Auclair",
+      "Félix Perreault"
+    ],
+    "playerNumbers": {
+      "goalie_adam_rizk": "30",
+      "p_dylan_molinaro_sub": "7",
+      "p_ethan_black_sub": "19",
+      "w_p_brendan_walsh": "18",
+      "w_p_noah_goyens": "20",
+      "w_p_william_goyens": "14",
+      "w_p_noah_bonspille": "5",
+      "w_p_alexandre_derome": "17",
+      "w_p_devin_menary": "13",
+      "w_p_owen_dunn": "11",
+      "p_christopher_vanderzon_sub": "9",
+      "p3": "43",
+      "w_p_ben_siegl": "11",
+      "p_joshua_sylvain": "4",
+      "w_p_jacob_lacombe": "19",
+      "w_p_arjun_srivastava": "29",
+      "w_p_giustino_porco": "0",
+      "p4": "23",
+      "p_nicholas_giacalone_178004": "8",
+      "p_marco_cote_sub": "392",
+      "p_vincent_morneau_sub": "1",
+      "p_vincent_lavigne_sub": "18"
     }
   }
 };
