@@ -50,62 +50,42 @@ export const CancerDonationCounter: React.FC<CancerDonationCounterProps> = ({ cl
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-purple-500/40 bg-gradient-to-r from-purple-950/45 via-zinc-900/95 to-purple-950/30 p-4 sm:p-6 shadow-xl shadow-purple-950/25 ${className}`}
+      className={`relative overflow-hidden rounded-xl border border-purple-500/30 bg-gradient-to-r from-purple-950/35 via-zinc-900/90 to-purple-950/25 px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-md shadow-purple-950/15 ${className}`}
     >
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-purple-500/0 via-purple-400 to-purple-500/0" />
-
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
-        {/* Left: Badge, Title & Description */}
-        <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center shrink-0">
-            <PurpleRibbonIcon className="w-6 h-6" />
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+        {/* Left: Compact Ribbon Icon, Title & Breakdown */}
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <PurpleRibbonIcon className="w-4 h-4 shrink-0" />
+            <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-purple-200">
+              {isFr ? 'Sensibilisation au Cancer' : 'Cancer Awareness'}
+            </span>
           </div>
 
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/35 text-purple-200 text-[10px] font-black uppercase tracking-widest">
-                <Heart size={10} className="text-purple-300 fill-purple-300/40" />
-                <span>
-                  {isFr ? 'Matchs Sensibilisation au Cancer' : 'Cancer Awareness Games'}
-                </span>
-              </span>
-              <span className="text-[11px] font-bold text-purple-300/90">
-                {isFr ? '20 $ par but marqué' : '$20 per goal scored'}
-              </span>
-            </div>
+          <span className="hidden sm:inline text-zinc-600">•</span>
 
-            <h3 className="text-base sm:text-lg font-black uppercase italic tracking-tight text-white font-display">
-              {isFr ? 'Compteur de Dons' : 'Goal Donation Counter'}
-            </h3>
-
-            <div className="flex flex-wrap items-center gap-2 mt-2 text-[11px] sm:text-xs text-gray-300">
-              <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-purple-500/25 font-semibold">
-                ⚽ Soccer (22 Nov): <strong className="text-white">{stats.soccerGoals}</strong>{' '}
-                {isFr ? 'buts' : 'goals'} ({formatAmount(stats.soccerAmount)})
-              </span>
-              <span className="px-2.5 py-1 rounded-lg bg-black/40 border border-purple-500/25 font-semibold">
-                🏒 Hockey (23–24 Nov): <strong className="text-white">{stats.hockeyGoals}</strong>{' '}
-                {isFr ? 'buts' : 'goals'} ({formatAmount(stats.hockeyAmount)})
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-zinc-400">
+            <span>
+              ⚽ {stats.soccerGoals} ({formatAmount(stats.soccerAmount)})
+            </span>
+            <span className="text-zinc-700">|</span>
+            <span>
+              🏒 {stats.hockeyGoals} ({formatAmount(stats.hockeyAmount)})
+            </span>
           </div>
         </div>
 
-        {/* Right: Counter Display */}
-        <div className="flex items-center justify-between lg:justify-end gap-4 pt-3 lg:pt-0 border-t lg:border-t-0 border-purple-500/20 shrink-0">
-          <div className="text-left lg:text-right">
-            <div className="text-[10px] font-black uppercase tracking-widest text-purple-300">
-              {isFr
-                ? `${stats.totalGoals} ${stats.totalGoals === 1 ? 'but' : 'buts'} × 20 $`
-                : `${stats.totalGoals} ${stats.totalGoals === 1 ? 'goal' : 'goals'} × $20`}
-            </div>
-            <div className="text-2xl sm:text-4xl font-black font-mono tracking-tight text-white leading-none mt-0.5">
-              {formatAmount(stats.totalAmount)}
-            </div>
-            <div className="text-[10px] font-semibold text-gray-400 mt-0.5">
-              {isFr ? 'Total final amassé' : 'Final total raised'}
-            </div>
-          </div>
+        {/* Right: Compact Total Raised */}
+        <div className="flex items-center gap-2 shrink-0 ml-auto">
+          <Heart size={12} className="text-purple-400 fill-purple-400/30 shrink-0" />
+          <span className="text-[11px] text-zinc-400 font-medium hidden sm:inline">
+            {isFr
+              ? `${stats.totalGoals} buts × 20 $`
+              : `${stats.totalGoals} goals × $20`}
+          </span>
+          <span className="text-xs sm:text-sm font-black font-mono text-white bg-purple-500/15 border border-purple-400/30 px-2.5 py-0.5 rounded-md">
+            {formatAmount(stats.totalAmount)} {isFr ? 'amassés' : 'raised'}
+          </span>
         </div>
       </div>
     </div>

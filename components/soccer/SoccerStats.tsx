@@ -19,6 +19,10 @@ export const SoccerStats: React.FC = () => {
   const sortedStandings = React.useMemo(() => {
     return [...SOCCER_STANDINGS].sort((a, b) => {
       if (b.pts !== a.pts) return b.pts - a.pts;
+      const pctA = a.gp > 0 ? a.pts / (a.gp * 3) : 0;
+      const pctB = b.gp > 0 ? b.pts / (b.gp * 3) : 0;
+      if (pctB !== pctA) return pctB - pctA;
+      if (b.wins !== a.wins) return b.wins - a.wins;
       if (b.gd !== a.gd) return b.gd - a.gd;
       return b.gf - a.gf;
     });
