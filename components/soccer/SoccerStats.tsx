@@ -13,6 +13,7 @@ export const SoccerStats: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'standings' | 'players' | 'goalies'>('standings');
   const [playerSearch, setPlayerSearch] = useState<string>('');
   const [playerSortBy, setPlayerSortBy] = useState<'points' | 'goals' | 'assists'>('points');
+  const [selectedPlayerTeam, setSelectedPlayerTeam] = useState<string>('all');
   const [goalieSortBy, setGoalieSortBy] = useState<'wins' | 'gaa' | 'gp'>('wins');
 
   // Sorted Standings
@@ -45,9 +46,16 @@ export const SoccerStats: React.FC = () => {
     };
   };
 
-  // Ranked player stats according to active sort criteria
+  // Ranked player stats according to active sort criteria and team filter
   const rankedPlayers = React.useMemo(() => {
-    const list = [...SOCCER_PLAYER_STATS].sort((a, b) => {
+    const teamFiltered =
+      selectedPlayerTeam === 'all'
+        ? SOCCER_PLAYER_STATS
+        : SOCCER_PLAYER_STATS.filter(
+            p => p.teamIds?.includes(selectedPlayerTeam) || p.teamId === selectedPlayerTeam
+          );
+
+    const list = [...teamFiltered].sort((a, b) => {
       if (playerSortBy === 'goals') {
         if (b.goals !== a.goals) return b.goals - a.goals;
         if (b.points !== a.points) return b.points - a.points;
@@ -70,7 +78,7 @@ export const SoccerStats: React.FC = () => {
       ...p,
       rank: idx + 1
     }));
-  }, [playerSortBy]);
+  }, [playerSortBy, selectedPlayerTeam]);
 
   // Filtered player stats
   const filteredPlayers = React.useMemo(() => {
@@ -349,7 +357,47 @@ export const SoccerStats: React.FC = () => {
         {/* VIEW 2: PLAYER STATISTICS                           */}
         {/* ---------------------------------------------------- */}
         {activeTab === 'players' && (
-          <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl overflow-hidden shadow-xl w-full max-w-full">
+          <div className="space-y-4">
+            {/* Team / League Filter Bar */}
+            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-zinc-900/70 rounded-xl border border-zinc-800">
+              <span className="text-[10px] font-black uppercase tracking-wider text-gray-500 px-2">
+                {isFr ? 'Équipe :' : 'Team:'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedPlayerTeam('all')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  selectedPlayerTeam === 'all'
+                    ? 'bg-lime-400 text-zinc-950 font-black shadow-sm'
+                    : 'bg-zinc-950/70 text-gray-400 hover:text-white border border-zinc-800 hover:border-zinc-700'
+                }`}
+              >
+                {isFr ? 'Ligue (Toutes)' : 'Whole League'}
+              </button>
+              {SOCCER_TEAMS.map((team) => {
+                const isSelected = selectedPlayerTeam === team.id;
+                return (
+                  <button
+                    key={team.id}
+                    type="button"
+                    onClick={() => setSelectedPlayerTeam(team.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                      isSelected
+                        ? 'bg-white text-zinc-950 font-black shadow-sm ring-2 ring-lime-400'
+                        : 'bg-zinc-950/70 text-gray-300 hover:text-white border border-zinc-800 hover:border-zinc-700'
+                    }`}
+                  >
+                    <span
+                      className="w-2.5 h-2.5 rounded-full shrink-0"
+                      style={getTeamDotStyle(team.id)}
+                    />
+                    <span>{team.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl overflow-hidden shadow-xl w-full max-w-full">
             <div className="overflow-x-auto w-full max-w-full scrollbar-thin">
               <table className="w-full text-left border-collapse sm:min-w-[560px]">
                 <thead>
@@ -504,6 +552,7 @@ export const SoccerStats: React.FC = () => {
             <div className="p-3 sm:p-4 bg-zinc-950/60 border-t border-zinc-800/80 text-[10px] sm:text-[11px] text-gray-400 flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-6 justify-between items-start sm:items-center">
               <span>{isFr ? '#: Rang • PJ: Parties Jouées • B: Buts • P: Passes Décisives • PTS: Points • CJ: Cartons Jaunes' : '#: Rank • PJ: Games Played • B: Goals • P: Assists • PTS: Points • YC: Yellow Cards'}</span>
               <span className="text-lime-400 font-bold">{isFr ? 'Coup d’envoi : 4 octobre 2026' : 'Season kickoff: October 4, 2026'}</span>
+            </div>
             </div>
           </div>
         )}
