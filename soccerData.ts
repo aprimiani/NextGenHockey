@@ -127,6 +127,38 @@ export interface SoccerRuleCategory {
   rules: SoccerRuleItem[];
 }
 
+export interface SoccerPlayerOfMonth {
+  playerId: string;
+  name: string;
+  teamId: string;
+  teamName: string;
+  monthEn: string;
+  monthFr: string;
+  year: number;
+  gp: number;
+  goals: number;
+  assists: number;
+  points: number;
+  prizeEn: string;
+  prizeFr: string;
+}
+
+export const SOCCER_PLAYER_OF_THE_MONTH: SoccerPlayerOfMonth = {
+  playerId: 'bj_12',
+  name: 'Jacob Deslauriers',
+  teamId: 's_blackjacks',
+  teamName: 'BlackJacks',
+  monthEn: 'November',
+  monthFr: 'Novembre',
+  year: 2026,
+  gp: 5,
+  goals: 9,
+  assists: 5,
+  points: 14,
+  prizeEn: 'Free 6-inch trio from Subway Delson & Free Haircut from CutsByMigz!',
+  prizeFr: 'Trio sandwich 6 pouces gratuit de Subway Delson & Coupe de cheveux gratuite de CutsByMigz !'
+};
+
 export const SOCCER_CURRENT_SEASON = {
   id: 'fall_2026',
   nameEn: 'Fall 2026',

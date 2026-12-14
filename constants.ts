@@ -3,13 +3,13 @@ import { Team, Game, PlayerStats, GoalieStats, GameRecapData, PlayerOfMonth } fr
 export const EMAILJS_CONFIG = { SERVICE_ID: 'service_o7zd8ri', PUBLIC_KEY: 'HViFUqA9NIBXgSDaO', CONTACT_TEMPLATE_ID: 'template_ysbjhgn', REGISTRATION_TEMPLATE_ID: 'template_efmg0t4' };
 
 export const PLAYER_OF_THE_MONTH: PlayerOfMonth = {
-  "playerId": "p_1778475181683",
-  "month": 9,
+  "playerId": "p_1767082317648",
+  "month": 10,
   "year": 2026,
   "gp": 4,
-  "goals": 8,
-  "assists": 3,
-  "points": 11,
+  "goals": 6,
+  "assists": 4,
+  "points": 10,
   "prizeEn": "Free 6-inch trio from Subway Delson & Free Haircut from CutsByMigz!",
   "prizeFr": "Trio sandwich 6 pouces gratuit de Subway Delson & Coupe de cheveux gratuite de CutsByMigz !",
   "isGoalie": false

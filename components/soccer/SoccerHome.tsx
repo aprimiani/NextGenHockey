@@ -11,12 +11,13 @@ import {
   CheckCircle2, 
   ChevronRight,
   Flame,
-  Award
+  Award,
+  Star
 } from 'lucide-react';
 import { NextGenSoccerLogo } from '../logos/NextGenSoccerLogo';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { sportsTranslations } from '../../sportsTranslations';
-import { SOCCER_CURRENT_SEASON, SOCCER_SCHEDULE, SOCCER_TEAMS } from '../../soccerData';
+import { SOCCER_CURRENT_SEASON, SOCCER_SCHEDULE, SOCCER_TEAMS, SOCCER_PLAYER_OF_THE_MONTH } from '../../soccerData';
 import { SEO } from '../SEO';
 import { PurpleRibbonIcon } from '../icons/PurpleRibbonIcon';
 
@@ -467,7 +468,52 @@ export const SoccerHome: React.FC = () => {
       </section>
 
       {/* -------------------------------------------------- */}
-      {/* 5. OFFICIAL COMMUNITY SPONSORS & PARTNERS          */}
+      {/* 5. PLAYER OF THE MONTH SPOTLIGHT                   */}
+      {/* -------------------------------------------------- */}
+      <section className="py-12 sm:py-16 bg-[#070b08] border-t border-zinc-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl sm:rounded-3xl bg-zinc-900/60 border border-amber-500/30 p-5 sm:p-10 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8">
+            <div className="flex items-center gap-4 sm:gap-5 w-full md:w-auto">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+                <Star size={28} className="sm:w-8 sm:h-8 fill-amber-400/30" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="inline-block px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-black uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40 mb-1">
+                  {isFr
+                    ? `Joueur du Mois Officiel • ${SOCCER_PLAYER_OF_THE_MONTH.monthFr} ${SOCCER_PLAYER_OF_THE_MONTH.year}`
+                    : `Official Player of the Month • ${SOCCER_PLAYER_OF_THE_MONTH.monthEn} ${SOCCER_PLAYER_OF_THE_MONTH.year}`}
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black uppercase italic font-display text-white truncate">
+                  {SOCCER_PLAYER_OF_THE_MONTH.name}
+                </h3>
+                <div className="text-xs text-gray-300 flex items-center gap-1.5 sm:gap-2 mt-1 flex-wrap">
+                  <span className="text-lime-400 font-bold">{SOCCER_PLAYER_OF_THE_MONTH.teamName}</span>
+                  <span>•</span>
+                  <span>{SOCCER_PLAYER_OF_THE_MONTH.goals} {isFr ? 'Buts' : 'Goals'}</span>
+                  <span>•</span>
+                  <span>{SOCCER_PLAYER_OF_THE_MONTH.assists} {isFr ? 'Passes' : 'Assists'}</span>
+                  <span>•</span>
+                  <strong className="text-white">
+                    {SOCCER_PLAYER_OF_THE_MONTH.points} PTS ({SOCCER_PLAYER_OF_THE_MONTH.gp} {isFr ? 'PJ' : 'GP'})
+                  </strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-left md:text-right w-full md:max-w-md pt-3 md:pt-0 border-t md:border-t-0 border-zinc-800">
+              <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">
+                {isFr ? 'Prix Offerts par les Partenaires' : 'Official Partner Prize Package'}
+              </div>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                {isFr ? SOCCER_PLAYER_OF_THE_MONTH.prizeFr : SOCCER_PLAYER_OF_THE_MONTH.prizeEn}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------------------------- */}
+      {/* 6. OFFICIAL COMMUNITY SPONSORS & PARTNERS          */}
       {/* -------------------------------------------------- */}
       <section className="py-12 sm:py-16 bg-[#060907] border-t border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

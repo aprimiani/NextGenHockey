@@ -274,7 +274,7 @@ export const Hero: React.FC = () => {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="inline-block px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-black uppercase tracking-widest bg-amber-500/20 text-amber-300 border border-amber-500/40 mb-1">
-                    {isFr ? 'Joueur du Mois Officiel' : 'Official Player of the Month'}
+                    {isFr ? 'Joueur du Mois Officiel' : 'Official Player of the Month'} • {t.standings.months?.[playerOfMonth.month] || ''} {playerOfMonth.year}
                   </div>
                   <h3 className="text-xl sm:text-2xl font-black uppercase italic font-display text-white truncate">
                     {pomPlayer.name}
