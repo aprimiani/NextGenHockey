@@ -143,25 +143,25 @@ export const TEAMS: Team[] = [{
   {
     "id": "w_bots",
     "name": "Bots",
-    "gp": 6,
-    "wins": 5,
+    "gp": 7,
+    "wins": 6,
     "losses": 1,
     "ties": 0,
-    "points": 10,
-    "goalsFor": 40,
-    "goalsAgainst": 22,
+    "points": 12,
+    "goalsFor": 46,
+    "goalsAgainst": 25,
     "logoColor": "#3b82f6"
   },
   {
     "id": "w_kraken",
     "name": "Kraken Beers",
-    "gp": 7,
+    "gp": 8,
     "wins": 1,
-    "losses": 6,
+    "losses": 7,
     "ties": 0,
     "points": 2,
-    "goalsFor": 20,
-    "goalsAgainst": 40,
+    "goalsFor": 23,
+    "goalsAgainst": 46,
     "logoColor": "#111827"
   },
   {
@@ -1170,12 +1170,14 @@ export const SCHEDULE: Game[] = [
   },
   {
     "id": "g_w_29",
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "time": "22:00",
     "homeTeamId": "w_bots",
     "awayTeamId": "w_kraken",
     "location": "Centre Sportif Delson",
-    "status": "scheduled"
+    "status": "played",
+    "homeScore": 6,
+    "awayScore": 3
   },
   {
     "id": "g_w_30",
@@ -2419,6 +2421,14 @@ export const ALL_PLAYERS: PlayerStats[] = [
     "secondaryTeamIds": [
       "1"
     ],
+    "seasonTeamIds": {
+      "winter_2026_2027": "sub"
+    },
+    "seasonSecondaryTeamIds": {
+      "winter_2026_2027": [
+        "w_bots"
+      ]
+    },
     "gp": 4,
     "goals": 3,
     "assists": 3,
@@ -3675,7 +3685,8 @@ export const ALL_PLAYERS: PlayerStats[] = [
     },
     "seasonSecondaryTeamIds": {
       "winter_2026_2027": [
-        "w_kraken"
+        "w_kraken",
+        "w_bots"
       ]
     },
     "gp": 1,
@@ -4168,6 +4179,26 @@ export const GOALIE_STATS: GoalieStats[] = [
     "shotsAgainst": 36,
     "goalsAgainst": 4,
     "saves": 32
+  },
+  {
+    "id": "goalie_hayden_thompson_sub",
+    "name": "Hayden Thompson",
+    "teamId": "sub",
+    "seasonTeamIds": {
+      "winter_2026_2027": "sub"
+    },
+    "seasonSecondaryTeamIds": {
+      "winter_2026_2027": [
+        "w_kraken"
+      ]
+    },
+    "gp": 1,
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "shotsAgainst": 44,
+    "goalsAgainst": 6,
+    "saves": 38
   },
   {
     "id": "goalie_charles_plouffe_sub",
@@ -17565,6 +17596,212 @@ export const GAME_RECAPS: Record<string, GameRecapData> = {
       "p_marco_cote_sub": "392",
       "p_vincent_morneau_sub": "1",
       "p_vincent_lavigne_sub": "18"
+    }
+  },
+  "g_w_29": {
+    "gameId": "g_w_29",
+    "events": [
+      {
+        "id": "e_g_w_29_g1",
+        "type": "goal",
+        "period": 1,
+        "time": "00:50",
+        "teamId": "w_bots",
+        "player": "p_1775579857302",
+        "assist": "p_1767082317648",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_29_g2",
+        "type": "goal",
+        "period": 1,
+        "time": "07:45",
+        "teamId": "w_bots",
+        "player": "p1",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_29_g3",
+        "type": "goal",
+        "period": 2,
+        "time": "00:50",
+        "teamId": "w_kraken",
+        "player": "p3",
+        "assist": "p_joshua_sylvain",
+        "assist2": "p_nicholas_giacalone_178004",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_29_p1",
+        "type": "penalty",
+        "period": 2,
+        "time": "05:00",
+        "teamId": "w_bots",
+        "player": "p_1767082317648",
+        "details": "tripping",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_29_p2",
+        "type": "penalty",
+        "period": 2,
+        "time": "05:30",
+        "teamId": "w_bots",
+        "player": "p_1775580097968",
+        "details": "tripping",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_29_g4",
+        "type": "goal",
+        "period": 2,
+        "time": "07:35",
+        "teamId": "w_kraken",
+        "player": "p_joshua_sylvain",
+        "assist": "w_p_ben_siegl",
+        "assist2": "w_p_evan_getty",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_29_g5",
+        "type": "goal",
+        "period": 3,
+        "time": "02:00",
+        "teamId": "w_kraken",
+        "player": "w_p_giustino_porco",
+        "assist": "w_p_arjun_srivastava",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_29_g6",
+        "type": "goal",
+        "period": 3,
+        "time": "09:45",
+        "teamId": "w_bots",
+        "player": "p_1778425131558",
+        "assist": "p_nicolas_primiani_sub",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_29_g7",
+        "type": "goal",
+        "period": 3,
+        "time": "12:45",
+        "teamId": "w_bots",
+        "player": "p_guillaume_cote_sub",
+        "assist": "p_1767082317648",
+        "assist2": "p_1775579857302",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_29_g8",
+        "type": "goal",
+        "period": 3,
+        "time": "15:04",
+        "teamId": "w_bots",
+        "player": "p1",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_29_g9",
+        "type": "goal",
+        "period": 3,
+        "time": "15:20",
+        "teamId": "w_bots",
+        "player": "p4",
+        "assist": "p_nicolas_primiani_sub",
+        "assist2": "p_1767082302464",
+        "details": ""
+      }
+    ],
+    "goalieStats": {
+      "homeGoalie": {
+        "playerId": "goalie_1775582169664",
+        "shotsFaced": 39,
+        "goalsAgainst": 3,
+        "saves": 36
+      },
+      "awayGoalie": {
+        "playerId": "goalie_hayden_thompson_sub",
+        "shotsFaced": 44,
+        "goalsAgainst": 6,
+        "saves": 38
+      }
+    },
+    "roster": {
+      "homePlayers": [
+        "goalie_1775582169664",
+        "p_1775579857302",
+        "p4",
+        "p_1767082302464",
+        "p_1775580097968",
+        "p_1767082317648",
+        "p1",
+        "p_nicolas_primiani_sub",
+        "p_guillaume_cote_sub",
+        "p_1778425131558",
+        "p_xavier_lussier"
+      ],
+      "awayPlayers": [
+        "goalie_hayden_thompson_sub",
+        "p3",
+        "w_p_ben_siegl",
+        "p_joshua_sylvain",
+        "w_p_thomas_burton",
+        "w_p_evan_getty",
+        "w_p_thomas_desveaux",
+        "w_p_jacob_lacombe",
+        "w_p_arjun_srivastava",
+        "w_p_giustino_porco",
+        "p_nicholas_giacalone_178004"
+      ]
+    },
+    "absentPlayers": {
+      "homePlayers": [
+        "p_1767082310061",
+        "p3",
+        "p2",
+        "p_1775582149892"
+      ],
+      "awayPlayers": [
+        "goalie_ephram_labonville_177914",
+        "p4"
+      ]
+    },
+    "shots": {
+      "home": 44,
+      "away": 39
+    },
+    "referees": [],
+    "playerNumbers": {
+      "goalie_1775582169664": "29",
+      "p_1775579857302": "76",
+      "p4": "4",
+      "p_1767082302464": "3",
+      "p_1775580097968": "40",
+      "p_1767082317648": "88",
+      "p1": "94",
+      "p_nicolas_primiani_sub": "15",
+      "p_guillaume_cote_sub": "12",
+      "p_1778425131558": "1",
+      "p_xavier_lussier": "0",
+      "p3": "43",
+      "w_p_ben_siegl": "11",
+      "p_joshua_sylvain": "4",
+      "w_p_thomas_burton": "23",
+      "w_p_evan_getty": "8",
+      "w_p_thomas_desveaux": "17",
+      "w_p_jacob_lacombe": "19",
+      "w_p_arjun_srivastava": "29",
+      "w_p_giustino_porco": "0",
+      "p_nicholas_giacalone_178004": "8"
     }
   }
 };
