@@ -1170,7 +1170,7 @@ export const SCHEDULE: Game[] = [
   },
   {
     "id": "g_w_29",
-    "date": "2026-12-15",
+    "date": "2026-12-14",
     "time": "22:00",
     "homeTeamId": "w_bots",
     "awayTeamId": "w_kraken",
