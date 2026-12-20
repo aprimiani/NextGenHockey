@@ -131,13 +131,13 @@ export const TEAMS: Team[] = [{
   {
     "id": "w_timbits",
     "name": "Les Timbits",
-    "gp": 5,
+    "gp": 6,
     "wins": 1,
-    "losses": 4,
+    "losses": 5,
     "ties": 0,
     "points": 2,
-    "goalsFor": 18,
-    "goalsAgainst": 33,
+    "goalsFor": 21,
+    "goalsAgainst": 40,
     "logoColor": "#ef4444"
   },
   {
@@ -167,13 +167,13 @@ export const TEAMS: Team[] = [{
   {
     "id": "w_seamen",
     "name": "The Seamen",
-    "gp": 8,
-    "wins": 6,
+    "gp": 9,
+    "wins": 7,
     "losses": 2,
     "ties": 0,
-    "points": 12,
-    "goalsFor": 47,
-    "goalsAgainst": 30,
+    "points": 14,
+    "goalsFor": 54,
+    "goalsAgainst": 33,
     "logoColor": "#ebdcb9",
     "secondaryColor": "#15803d"
   }
@@ -1186,7 +1186,9 @@ export const SCHEDULE: Game[] = [
     "homeTeamId": "w_seamen",
     "awayTeamId": "w_timbits",
     "location": "Centre Sportif Delson",
-    "status": "scheduled"
+    "status": "played",
+    "homeScore": 7,
+    "awayScore": 3
   },
   {
     "id": "g_w_31",
@@ -17802,6 +17804,206 @@ export const GAME_RECAPS: Record<string, GameRecapData> = {
       "w_p_arjun_srivastava": "29",
       "w_p_giustino_porco": "0",
       "p_nicholas_giacalone_178004": "8"
+    }
+  },
+  "g_w_30": {
+    "gameId": "g_w_30",
+    "events": [
+      {
+        "id": "e_g_w_30_g1",
+        "type": "goal",
+        "period": 1,
+        "time": "11:00",
+        "teamId": "w_seamen",
+        "player": "w_p_noah_bonspille",
+        "assist": "w_p_brendan_walsh",
+        "assist2": "p_dylan_molinaro_sub",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_30_g2",
+        "type": "goal",
+        "period": 1,
+        "time": "14:00",
+        "teamId": "w_timbits",
+        "player": "w_p_etienne_routhier",
+        "assist": "w_p_jacob_fournier",
+        "assist2": "p1",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_30_g3",
+        "type": "goal",
+        "period": 2,
+        "time": "05:30",
+        "teamId": "w_seamen",
+        "player": "w_p_alexandre_derome",
+        "assist": "w_p_noah_bonspille",
+        "assist2": "w_p_william_goyens",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_30_g4",
+        "type": "goal",
+        "period": 2,
+        "time": "07:45",
+        "teamId": "w_timbits",
+        "player": "w_p_jacob_fournier",
+        "assist": "w_p_vincent_robert",
+        "assist2": "p_1778475181683",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_30_g5",
+        "type": "goal",
+        "period": 2,
+        "time": "08:10",
+        "teamId": "w_seamen",
+        "player": "w_p_brendan_walsh",
+        "assist": "p_dylan_molinaro_sub",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_30_g6",
+        "type": "goal",
+        "period": 2,
+        "time": "12:15",
+        "teamId": "w_seamen",
+        "player": "w_p_alexandre_derome",
+        "assist": "w_p_william_goyens",
+        "assist2": "w_p_noah_bonspille",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_30_g7",
+        "type": "goal",
+        "period": 2,
+        "time": "13:45",
+        "teamId": "w_seamen",
+        "player": "w_p_william_goyens",
+        "assist": "w_p_brendan_walsh",
+        "assist2": "p_liam_john_mckelvey_sub",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_30_g8",
+        "type": "goal",
+        "period": 2,
+        "time": "14:53",
+        "teamId": "w_seamen",
+        "player": "p_dylan_molinaro_sub",
+        "assist": "w_p_noah_bonspille",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_30_g9",
+        "type": "goal",
+        "period": 3,
+        "time": "06:50",
+        "teamId": "w_timbits",
+        "player": "p_1778475181683",
+        "assist": "p_1767082323831",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_30_g10",
+        "type": "goal",
+        "period": 3,
+        "time": "08:30",
+        "teamId": "w_seamen",
+        "player": "w_p_brendan_walsh",
+        "assist": "p_liam_john_mckelvey_sub",
+        "assist2": "p_ethan_black_sub",
+        "details": ""
+      }
+    ],
+    "goalieStats": {
+      "homeGoalie": {
+        "playerId": "goalie_adam_rizk",
+        "shotsFaced": 28,
+        "goalsAgainst": 3,
+        "saves": 25
+      },
+      "awayGoalie": {
+        "playerId": "goalie_1767082104234",
+        "shotsFaced": 45,
+        "goalsAgainst": 7,
+        "saves": 38
+      }
+    },
+    "roster": {
+      "homePlayers": [
+        "goalie_adam_rizk",
+        "p_dylan_molinaro_sub",
+        "p_ethan_black_sub",
+        "w_p_brendan_walsh",
+        "w_p_noah_goyens",
+        "w_p_william_goyens",
+        "w_p_noah_bonspille",
+        "w_p_olivier_sylvain",
+        "w_p_alexandre_derome",
+        "w_p_owen_dunn",
+        "p_liam_john_mckelvey_sub"
+      ],
+      "awayPlayers": [
+        "goalie_1767082104234",
+        "w_p_etienne_routhier",
+        "w_p_antoine_perreault",
+        "w_p_jacob_fournier",
+        "w_p_francois_fontaine",
+        "w_p_antoine_bertrand",
+        "w_p_raphael_rivet",
+        "p_1767082323831",
+        "p_1778475181683",
+        "w_p_vincent_robert",
+        "p_1773774485424",
+        "p1"
+      ]
+    },
+    "absentPlayers": {
+      "homePlayers": [
+        "w_p_devin_menary"
+      ],
+      "awayPlayers": [
+        "w_p_benjamin_sasseville",
+        "w_p_jean_christophe_malo_pepin",
+        "p_1771962941457"
+      ]
+    },
+    "shots": {
+      "home": 45,
+      "away": 28
+    },
+    "referees": [
+      "Nathan Auclair",
+      "Félix Belleau"
+    ],
+    "playerNumbers": {
+      "goalie_adam_rizk": "30",
+      "p_dylan_molinaro_sub": "7",
+      "p_ethan_black_sub": "19",
+      "w_p_brendan_walsh": "18",
+      "w_p_noah_goyens": "20",
+      "w_p_william_goyens": "14",
+      "w_p_noah_bonspille": "5",
+      "w_p_olivier_sylvain": "8",
+      "w_p_alexandre_derome": "17",
+      "w_p_owen_dunn": "11",
+      "p_liam_john_mckelvey_sub": "29",
+      "w_p_etienne_routhier": "44",
+      "w_p_antoine_perreault": "44",
+      "w_p_jacob_fournier": "66",
+      "w_p_francois_fontaine": "6",
+      "w_p_antoine_bertrand": "2",
+      "w_p_raphael_rivet": "55",
+      "p_1767082323831": "4",
+      "p_1778475181683": "3",
+      "w_p_vincent_robert": "37",
+      "p_1773774485424": "67",
+      "p1": "88"
     }
   }
 };
