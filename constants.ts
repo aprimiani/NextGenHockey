@@ -131,49 +131,49 @@ export const TEAMS: Team[] = [{
   {
     "id": "w_timbits",
     "name": "Les Timbits",
-    "gp": 6,
+    "gp": 7,
     "wins": 1,
-    "losses": 5,
+    "losses": 6,
     "ties": 0,
     "points": 2,
-    "goalsFor": 21,
-    "goalsAgainst": 40,
+    "goalsFor": 24,
+    "goalsAgainst": 45,
     "logoColor": "#ef4444"
   },
   {
     "id": "w_bots",
     "name": "Bots",
-    "gp": 7,
-    "wins": 6,
+    "gp": 8,
+    "wins": 7,
     "losses": 1,
     "ties": 0,
-    "points": 12,
-    "goalsFor": 46,
-    "goalsAgainst": 25,
+    "points": 14,
+    "goalsFor": 53,
+    "goalsAgainst": 29,
     "logoColor": "#3b82f6"
   },
   {
     "id": "w_kraken",
     "name": "Kraken Beers",
-    "gp": 8,
-    "wins": 1,
+    "gp": 9,
+    "wins": 2,
     "losses": 7,
     "ties": 0,
-    "points": 2,
-    "goalsFor": 23,
-    "goalsAgainst": 46,
+    "points": 4,
+    "goalsFor": 28,
+    "goalsAgainst": 49,
     "logoColor": "#111827"
   },
   {
     "id": "w_seamen",
     "name": "The Seamen",
-    "gp": 9,
+    "gp": 10,
     "wins": 7,
-    "losses": 2,
+    "losses": 3,
     "ties": 0,
     "points": 14,
-    "goalsFor": 54,
-    "goalsAgainst": 33,
+    "goalsFor": 58,
+    "goalsAgainst": 40,
     "logoColor": "#ebdcb9",
     "secondaryColor": "#15803d"
   }
@@ -1197,7 +1197,9 @@ export const SCHEDULE: Game[] = [
     "homeTeamId": "w_kraken",
     "awayTeamId": "w_timbits",
     "location": "Centre Sportif Delson",
-    "status": "scheduled"
+    "status": "played",
+    "homeScore": 5,
+    "awayScore": 3
   },
   {
     "id": "g_w_32",
@@ -1206,7 +1208,9 @@ export const SCHEDULE: Game[] = [
     "homeTeamId": "w_seamen",
     "awayTeamId": "w_bots",
     "location": "Centre Sportif Delson",
-    "status": "scheduled"
+    "status": "played",
+    "homeScore": 4,
+    "awayScore": 7
   },
   {
     "id": "g_w_35",
@@ -18004,6 +18008,442 @@ export const GAME_RECAPS: Record<string, GameRecapData> = {
       "w_p_vincent_robert": "37",
       "p_1773774485424": "67",
       "p1": "88"
+    }
+  },
+  "g_w_31": {
+    "gameId": "g_w_31",
+    "events": [
+      {
+        "id": "e_g_w_31_g1",
+        "type": "goal",
+        "period": 1,
+        "time": "04:02",
+        "teamId": "w_kraken",
+        "player": "w_p_giustino_porco",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_31_g2",
+        "type": "goal",
+        "period": 1,
+        "time": "04:35",
+        "teamId": "w_timbits",
+        "player": "p_1778475181683",
+        "assist": "w_p_jean_christophe_malo_pepin",
+        "assist2": "w_p_etienne_routhier",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_31_g3",
+        "type": "goal",
+        "period": 1,
+        "time": "10:15",
+        "teamId": "w_kraken",
+        "player": "p4",
+        "assist": "w_p_ben_siegl",
+        "assist2": "w_p_thomas_desveaux",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_31_g4",
+        "type": "goal",
+        "period": 1,
+        "time": "10:55",
+        "teamId": "w_timbits",
+        "player": "w_p_vincent_robert",
+        "assist": "p_1778475181683",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_31_p1",
+        "type": "penalty",
+        "period": 2,
+        "time": "06:05",
+        "teamId": "w_timbits",
+        "player": "w_p_vincent_robert",
+        "details": "boarding",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_31_g5",
+        "type": "goal",
+        "period": 2,
+        "time": "10:39",
+        "teamId": "w_kraken",
+        "player": "w_p_jacob_lacombe",
+        "assist": "w_p_giustino_porco",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_31_g6",
+        "type": "goal",
+        "period": 2,
+        "time": "11:08",
+        "teamId": "w_timbits",
+        "player": "p_1778475181683",
+        "assist": "w_p_jacob_fournier",
+        "assist2": "w_p_vincent_robert",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_31_p2",
+        "type": "penalty",
+        "period": 2,
+        "time": "13:55",
+        "teamId": "w_kraken",
+        "player": "w_p_evan_getty",
+        "details": "illegal check",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_31_g7",
+        "type": "goal",
+        "period": 3,
+        "time": "05:05",
+        "teamId": "w_kraken",
+        "player": "p_joshua_sylvain",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_31_g8",
+        "type": "goal",
+        "period": 3,
+        "time": "14:27",
+        "teamId": "w_kraken",
+        "player": "p_joshua_sylvain",
+        "assist": "w_p_ben_siegl",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_31_p3",
+        "type": "penalty",
+        "period": 3,
+        "time": "15:27",
+        "teamId": "w_timbits",
+        "player": "w_p_antoine_perreault",
+        "details": "hooking",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_31_p4",
+        "type": "penalty",
+        "period": 3,
+        "time": "15:27",
+        "teamId": "w_kraken",
+        "player": "w_p_giustino_porco",
+        "details": "unsportsmanlike conduct",
+        "penaltyMinutes": 2
+      }
+    ],
+    "goalieStats": {
+      "homeGoalie": {
+        "playerId": "goalie_hayden_thompson_sub",
+        "shotsFaced": 11,
+        "goalsAgainst": 3,
+        "saves": 8
+      },
+      "awayGoalie": {
+        "playerId": "goalie_1767082104234",
+        "shotsFaced": 46,
+        "goalsAgainst": 5,
+        "saves": 41
+      }
+    },
+    "roster": {
+      "homePlayers": [
+        "goalie_hayden_thompson_sub",
+        "p3",
+        "w_p_ben_siegl",
+        "p_joshua_sylvain",
+        "w_p_evan_getty",
+        "w_p_thomas_desveaux",
+        "w_p_jacob_lacombe",
+        "w_p_arjun_srivastava",
+        "w_p_giustino_porco",
+        "p4",
+        "p_nicholas_giacalone_178004"
+      ],
+      "awayPlayers": [
+        "goalie_1767082104234",
+        "w_p_etienne_routhier",
+        "w_p_antoine_perreault",
+        "w_p_jacob_fournier",
+        "w_p_jean_christophe_malo_pepin",
+        "w_p_francois_fontaine",
+        "w_p_antoine_bertrand",
+        "p_1778475181683",
+        "w_p_vincent_robert",
+        "p_nicolas_primiani_sub",
+        "p1"
+      ]
+    },
+    "absentPlayers": {
+      "homePlayers": [
+        "goalie_ephram_labonville_177914",
+        "w_p_thomas_burton"
+      ],
+      "awayPlayers": [
+        "w_p_benjamin_sasseville",
+        "w_p_raphael_rivet",
+        "p_1767082323831",
+        "p_1771962941457"
+      ]
+    },
+    "shots": {
+      "home": 46,
+      "away": 11
+    },
+    "referees": [
+      "Nathan Auclair",
+      "Felix Belleau"
+    ],
+    "playerNumbers": {
+      "p3": "43",
+      "w_p_ben_siegl": "11",
+      "p_joshua_sylvain": "4",
+      "w_p_evan_getty": "8",
+      "w_p_thomas_desveaux": "17",
+      "w_p_jacob_lacombe": "19",
+      "w_p_arjun_srivastava": "29",
+      "w_p_giustino_porco": "0",
+      "p4": "23",
+      "p_nicholas_giacalone_178004": "8",
+      "w_p_etienne_routhier": "44",
+      "w_p_antoine_perreault": "30",
+      "w_p_jacob_fournier": "66",
+      "w_p_jean_christophe_malo_pepin": "7",
+      "w_p_francois_fontaine": "6",
+      "w_p_antoine_bertrand": "2",
+      "p_1778475181683": "3",
+      "w_p_vincent_robert": "37",
+      "p_nicolas_primiani_sub": "98",
+      "p1": "88"
+    }
+  },
+  "g_w_32": {
+    "gameId": "g_w_32",
+    "events": [
+      {
+        "id": "e_g_w_32_g1",
+        "type": "goal",
+        "period": 1,
+        "time": "00:35",
+        "teamId": "w_bots",
+        "player": "p_1775579857302",
+        "assist": "p1",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_32_g2",
+        "type": "goal",
+        "period": 1,
+        "time": "04:05",
+        "teamId": "w_seamen",
+        "player": "w_p_brendan_walsh",
+        "assist": "p_dylan_molinaro_sub",
+        "assist2": "w_p_alexandre_derome",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_32_g3",
+        "type": "goal",
+        "period": 1,
+        "time": "05:15",
+        "teamId": "w_bots",
+        "player": "p1",
+        "assist": "p_1775579857302",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_32_g4",
+        "type": "goal",
+        "period": 1,
+        "time": "10:35",
+        "teamId": "w_seamen",
+        "player": "p_dylan_molinaro_sub",
+        "assist": "w_p_brendan_walsh",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_32_g5",
+        "type": "goal",
+        "period": 2,
+        "time": "02:05",
+        "teamId": "w_bots",
+        "player": "p2",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_32_p1",
+        "type": "penalty",
+        "period": 2,
+        "time": "03:05",
+        "teamId": "w_bots",
+        "player": "p_1775580097968",
+        "details": "obstruction",
+        "penaltyMinutes": 2
+      },
+      {
+        "id": "e_g_w_32_g6",
+        "type": "goal",
+        "period": 2,
+        "time": "14:27",
+        "teamId": "w_bots",
+        "player": "p1",
+        "assist": "p_1775579857302",
+        "assist2": "p_nicolas_primiani_sub",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_32_g7",
+        "type": "goal",
+        "period": 3,
+        "time": "02:30",
+        "teamId": "w_bots",
+        "player": "p1",
+        "assist": "p_1775579857302",
+        "assist2": "p_nicolas_primiani_sub",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_32_g8",
+        "type": "goal",
+        "period": 3,
+        "time": "06:55",
+        "teamId": "w_seamen",
+        "player": "w_p_noah_bonspille",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      },
+      {
+        "id": "e_g_w_32_g9",
+        "type": "goal",
+        "period": 3,
+        "time": "09:55",
+        "teamId": "w_seamen",
+        "player": "w_p_brendan_walsh",
+        "assist": "w_p_devin_menary",
+        "assist2": "",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_32_g10",
+        "type": "goal",
+        "period": 3,
+        "time": "14:15",
+        "teamId": "w_bots",
+        "player": "p_xavier_lussier",
+        "assist": "p_1767082317648",
+        "assist2": "p_1775579857302",
+        "details": ""
+      },
+      {
+        "id": "e_g_w_32_g11",
+        "type": "goal",
+        "period": 3,
+        "time": "14:55",
+        "teamId": "w_bots",
+        "player": "p_1775582149892",
+        "assist": "",
+        "assist2": "",
+        "details": "Unassisted"
+      }
+    ],
+    "goalieStats": {
+      "homeGoalie": {
+        "playerId": "goalie_adam_rizk",
+        "shotsFaced": 28,
+        "goalsAgainst": 7,
+        "saves": 21
+      },
+      "awayGoalie": {
+        "playerId": "goalie_1775582169664",
+        "shotsFaced": 30,
+        "goalsAgainst": 4,
+        "saves": 26
+      }
+    },
+    "roster": {
+      "homePlayers": [
+        "goalie_adam_rizk",
+        "p_dylan_molinaro_sub",
+        "p_ethan_black_sub",
+        "w_p_brendan_walsh",
+        "w_p_noah_goyens",
+        "w_p_william_goyens",
+        "w_p_noah_bonspille",
+        "w_p_alexandre_derome",
+        "w_p_devin_menary",
+        "w_p_owen_dunn",
+        "p_leighton_geraghty_sub_178009"
+      ],
+      "awayPlayers": [
+        "goalie_1775582169664",
+        "p_1767082310061",
+        "p_1775579857302",
+        "p3",
+        "p2",
+        "p_1775580097968",
+        "p_1767082317648",
+        "p_1775582149892",
+        "p1",
+        "p_nicolas_primiani_sub",
+        "p_xavier_lussier"
+      ]
+    },
+    "absentPlayers": {
+      "homePlayers": [
+        "w_p_olivier_sylvain"
+      ],
+      "awayPlayers": [
+        "p4",
+        "p_1767082302464"
+      ]
+    },
+    "shots": {
+      "home": 30,
+      "away": 28
+    },
+    "referees": [
+      "Shawn Gourde",
+      "Nathan Auclair"
+    ],
+    "playerNumbers": {
+      "goalie_adam_rizk": "30",
+      "p_dylan_molinaro_sub": "7",
+      "p_ethan_black_sub": "19",
+      "w_p_brendan_walsh": "18",
+      "w_p_noah_goyens": "20",
+      "w_p_william_goyens": "14",
+      "w_p_noah_bonspille": "5",
+      "w_p_alexandre_derome": "12",
+      "w_p_devin_menary": "13",
+      "w_p_owen_dunn": "11",
+      "p_leighton_geraghty_sub_178009": "9",
+      "goalie_1775582169664": "29",
+      "p_1767082310061": "55",
+      "p_1775579857302": "76",
+      "p3": "43",
+      "p2": "73",
+      "p_1775580097968": "40",
+      "p_1767082317648": "88",
+      "p_1775582149892": "19",
+      "p1": "94",
+      "p_nicolas_primiani_sub": "13",
+      "p_xavier_lussier": "1"
     }
   }
 };

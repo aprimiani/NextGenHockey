@@ -44,9 +44,9 @@ export const LeagueDataProvider: React.FC<{ children: ReactNode }> = ({ children
 
   useEffect(() => {
     // Prevent automatic clearing of local storage to protect user edits
-    const hasReset = localStorage.getItem('ng_force_reset_v168_dec15_gw30');
+    const hasReset = localStorage.getItem('ng_force_reset_v171_dec22_gw32_nums');
     if (!hasReset) {
-      localStorage.setItem('ng_force_reset_v168_dec15_gw30', 'true');
+      localStorage.setItem('ng_force_reset_v171_dec22_gw32_nums', 'true');
       // Clear key storage items to force re-initialize with current constants.ts values
       localStorage.removeItem('ng_teams');
       localStorage.removeItem('ng_schedule');
@@ -179,7 +179,9 @@ export const LeagueDataProvider: React.FC<{ children: ReactNode }> = ({ children
         ...(GAME_RECAPS['g_w_27'] ? { g_w_27: GAME_RECAPS['g_w_27'] } : {}),
         ...(GAME_RECAPS['g_w_28'] ? { g_w_28: GAME_RECAPS['g_w_28'] } : {}),
         ...(GAME_RECAPS['g_w_29'] ? { g_w_29: GAME_RECAPS['g_w_29'] } : {}),
-        ...(GAME_RECAPS['g_w_30'] ? { g_w_30: GAME_RECAPS['g_w_30'] } : {})
+        ...(GAME_RECAPS['g_w_30'] ? { g_w_30: GAME_RECAPS['g_w_30'] } : {}),
+        ...(GAME_RECAPS['g_w_31'] ? { g_w_31: GAME_RECAPS['g_w_31'] } : {}),
+        ...(GAME_RECAPS['g_w_32'] ? { g_w_32: GAME_RECAPS['g_w_32'] } : {})
       });
     } else {
       setGameRecapsState(GAME_RECAPS);
