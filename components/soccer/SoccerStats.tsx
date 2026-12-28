@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trophy, Award, Shield, Search, Users, ArrowRight, Star } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { SOCCER_STANDINGS, SOCCER_PLAYER_STATS, SOCCER_GOALIE_STATS, SOCCER_TEAMS, SOCCER_PLAYER_OF_THE_MONTH } from '../../soccerData';
+import { SOCCER_STANDINGS, SOCCER_PLAYER_STATS, SOCCER_GOALIE_STATS, SOCCER_TEAMS, SOCCER_FINAL_PLACEMENTS, SOCCER_SEASON_AWARDS } from '../../soccerData';
 import { SEO } from '../SEO';
 
 export const SoccerStats: React.FC = () => {
@@ -67,6 +67,10 @@ export const SoccerStats: React.FC = () => {
       } else {
         // default: points
         if (b.points !== a.points) return b.points - a.points;
+        const aName = a.name.toLowerCase();
+        const bName = b.name.toLowerCase();
+        if (aName === 'moustapha amar' && bName === 'jacob deslauriers') return -1;
+        if (aName === 'jacob deslauriers' && bName === 'moustapha amar') return 1;
         if (b.goals !== a.goals) return b.goals - a.goals;
         if (b.assists !== a.assists) return b.assists - a.assists;
       }
@@ -137,75 +141,24 @@ export const SoccerStats: React.FC = () => {
           </p>
         </div>
 
-        {/* Player of the Month Section */}
-        <div className="mb-6 sm:mb-8 rounded-2xl bg-gradient-to-br from-zinc-900/90 via-[#0b130d] to-zinc-900/90 border border-lime-500/30 p-5 sm:p-6 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-36 h-36 bg-amber-400/10 rounded-full -mr-14 -mt-14 blur-2xl pointer-events-none" />
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            {/* Title, Month & Player Info */}
-            <div className="lg:col-span-5 flex items-center gap-4">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-400 flex items-center justify-center shrink-0">
-                <Star size={24} className="fill-amber-400/30" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 text-amber-300 text-[10px] font-black uppercase tracking-[0.2em] mb-0.5">
-                  <Trophy size={12} />
-                  <span>
-                    {isFr
-                      ? `Joueur du Mois • ${SOCCER_PLAYER_OF_THE_MONTH.monthFr} ${SOCCER_PLAYER_OF_THE_MONTH.year}`
-                      : `Player of the Month • ${SOCCER_PLAYER_OF_THE_MONTH.monthEn} ${SOCCER_PLAYER_OF_THE_MONTH.year}`}
-                  </span>
-                </div>
-                <h2 className="text-xl sm:text-2xl font-black uppercase italic tracking-tight text-white font-display leading-tight truncate">
-                  {SOCCER_PLAYER_OF_THE_MONTH.name}
-                </h2>
-                <div className="flex items-center gap-2 mt-1 text-xs font-bold text-gray-300">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={getTeamDotStyle(SOCCER_PLAYER_OF_THE_MONTH.teamId)}
-                  />
-                  <span className="uppercase tracking-wider text-lime-400">
-                    {SOCCER_PLAYER_OF_THE_MONTH.teamName}
-                  </span>
-                </div>
-              </div>
+        {/* Champions Banner */}
+        <div className="mb-4 sm:mb-5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-yellow-500/10 to-zinc-900/90 border border-amber-400/50 px-4 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 shadow-lg shadow-amber-500/10">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-amber-400/20 border border-amber-400/50 flex items-center justify-center shrink-0">
+              <Trophy size={16} className="text-amber-300" />
             </div>
-
-            {/* Stats Box */}
-            <div className="lg:col-span-4">
-              <div className="grid grid-cols-4 gap-2 bg-zinc-950/70 p-3 sm:p-3.5 rounded-xl border border-zinc-800 justify-items-center">
-                {[
-                  { label: isFr ? 'PJ' : 'GP', val: SOCCER_PLAYER_OF_THE_MONTH.gp },
-                  { label: isFr ? 'B' : 'G', val: SOCCER_PLAYER_OF_THE_MONTH.goals },
-                  { label: isFr ? 'P' : 'A', val: SOCCER_PLAYER_OF_THE_MONTH.assists },
-                  { label: 'PTS', val: SOCCER_PLAYER_OF_THE_MONTH.points },
-                ].map((s) => (
-                  <div key={s.label} className="text-center px-1">
-                    <div className="text-base sm:text-xl font-black font-mono text-white leading-none">
-                      {s.val}
-                    </div>
-                    <div className="text-[9px] font-bold text-gray-500 uppercase tracking-wider mt-1">
-                      {s.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Prize Package */}
-            <div className="lg:col-span-3 bg-lime-950/25 border border-lime-500/30 p-3.5 rounded-xl flex items-center gap-3">
-              <div className="w-9 h-9 bg-lime-500/15 rounded-lg flex items-center justify-center shrink-0">
-                <Award size={18} className="text-lime-400" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-[9px] font-black text-lime-400 uppercase tracking-widest mb-0.5">
-                  {isFr ? 'Prix Officiel' : 'Official Prize'}
-                </div>
-                <div className="text-[11px] font-semibold text-gray-200 leading-snug">
-                  {isFr ? SOCCER_PLAYER_OF_THE_MONTH.prizeFr : SOCCER_PLAYER_OF_THE_MONTH.prizeEn}
-                </div>
-              </div>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-amber-300">
+                {isFr ? 'Champions 2026' : '2026 Champions'}
+              </span>
+              <span className="text-base sm:text-lg font-black uppercase italic tracking-tight text-white font-display">
+                BlackJacks
+              </span>
             </div>
           </div>
+          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-200/90">
+            {isFr ? 'Saison Terminée' : 'Season Complete'}
+          </span>
         </div>
 
         {/* SINGLE TAB / NAVIGATION CONTROL (STANDINGS <-> PLAYER STATISTICS <-> GOALIES) */}
@@ -350,9 +303,154 @@ export const SoccerStats: React.FC = () => {
         {/* VIEW 1: STANDINGS                                   */}
         {/* ---------------------------------------------------- */}
         {activeTab === 'standings' && (
-          <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl overflow-hidden shadow-xl w-full max-w-full">
-            <div className="overflow-x-auto w-full max-w-full scrollbar-thin">
-              <table className="w-full text-left border-collapse sm:min-w-[560px]">
+          <div className="space-y-5">
+            {/* Final Season Placements */}
+            <div className="bg-zinc-900/70 border border-amber-400/30 rounded-2xl p-4 sm:p-5 shadow-xl">
+              <div className="flex items-center justify-between gap-2 mb-3.5">
+                <div className="flex items-center gap-2">
+                  <Trophy size={16} className="text-amber-400" />
+                  <h2 className="text-xs sm:text-sm font-black uppercase tracking-widest text-amber-300">
+                    {isFr ? 'Classement Final • Saison 2026' : 'Final Placements • 2026 Season'}
+                  </h2>
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                  {isFr ? 'Après séries' : 'Post-Playoffs'}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {SOCCER_FINAL_PLACEMENTS.map((p) => {
+                  const cardTone =
+                    p.rank === 1
+                      ? 'bg-gradient-to-br from-amber-500/15 via-zinc-950/80 to-zinc-950/80 border-amber-400/50'
+                      : p.rank === 2
+                      ? 'bg-zinc-950/70 border-slate-300/35'
+                      : p.rank === 3
+                      ? 'bg-zinc-950/70 border-amber-600/40'
+                      : 'bg-zinc-950/60 border-zinc-800';
+                  const badgeTone =
+                    p.rank === 1
+                      ? 'bg-amber-400/20 text-amber-300 border-amber-400/50'
+                      : p.rank === 2
+                      ? 'bg-slate-300/20 text-slate-200 border-slate-300/40'
+                      : p.rank === 3
+                      ? 'bg-amber-600/20 text-amber-400 border-amber-600/40'
+                      : 'bg-zinc-800 text-gray-300 border-zinc-700';
+                  const ord = isFr
+                    ? (p.rank === 1 ? '1er' : `${p.rank}e`)
+                    : (p.rank === 1 ? '1st' : p.rank === 2 ? '2nd' : p.rank === 3 ? '3rd' : '4th');
+                  return (
+                    <div
+                      key={p.teamId}
+                      className={`p-3.5 rounded-xl border flex items-center gap-3 ${cardTone}`}
+                    >
+                      <div className={`w-9 h-9 rounded-lg border flex items-center justify-center font-black font-mono text-xs shrink-0 ${badgeTone}`}>
+                        {p.rank === 1 ? <Trophy size={16} /> : ord}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                          {isFr ? p.labelFr : p.labelEn}
+                        </div>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={getTeamDotStyle(p.teamId)} />
+                          <span className="text-sm font-black uppercase italic text-white truncate">
+                            {p.teamName}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Final Season Awards */}
+            <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+              <div className="flex items-center gap-2 mb-3.5">
+                <Award size={16} className="text-lime-400" />
+                <h2 className="text-xs sm:text-sm font-black uppercase tracking-widest text-lime-400">
+                  {isFr ? 'Honneurs de Fin de Saison 2026' : '2026 Season Awards'}
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {SOCCER_SEASON_AWARDS.map((award) => {
+                  const pStats = award.kind === 'player'
+                    ? SOCCER_PLAYER_STATS.find(p => p.name.toLowerCase() === award.playerName.toLowerCase())
+                    : undefined;
+                  const gStats = award.kind === 'goalie'
+                    ? SOCCER_GOALIE_STATS.find(g => g.name.toLowerCase() === award.playerName.toLowerCase())
+                    : undefined;
+                  const Icon = award.id === 'mvp' ? Star : award.id === 'golden_boot' ? Award : Shield;
+                  const accentTone = award.id === 'mvp'
+                    ? 'border-amber-400/40 bg-zinc-950/75'
+                    : award.id === 'golden_boot'
+                    ? 'border-lime-400/40 bg-zinc-950/75'
+                    : 'border-sky-400/40 bg-zinc-950/75';
+                  const iconTone = award.id === 'mvp'
+                    ? 'bg-amber-400/20 text-amber-300 border-amber-400/40'
+                    : award.id === 'golden_boot'
+                    ? 'bg-lime-400/20 text-lime-300 border-lime-400/40'
+                    : 'bg-sky-400/20 text-sky-300 border-sky-400/40';
+                  const labelTone = award.id === 'mvp'
+                    ? 'text-amber-300'
+                    : award.id === 'golden_boot'
+                    ? 'text-lime-400'
+                    : 'text-sky-300';
+                  return (
+                    <div key={award.id} className={`p-4 rounded-xl border flex flex-col justify-between gap-3 ${accentTone}`}>
+                      <div className="flex items-start gap-3">
+                        <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${iconTone}`}>
+                          <Icon size={17} />
+                        </div>
+                        <div className="min-w-0">
+                          <div className={`text-[10px] font-black uppercase tracking-wider ${labelTone}`}>
+                            {isFr ? award.titleFr : award.titleEn}
+                          </div>
+                          <div className="text-[10px] text-gray-400 mb-0.5">
+                            {isFr ? award.subtitleFr : award.subtitleEn}
+                          </div>
+                          <div className="text-sm sm:text-base font-black uppercase italic text-white leading-tight truncate">
+                            {award.playerName}
+                          </div>
+                          <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-gray-300 font-semibold">
+                            <span className="w-2 h-2 rounded-full shrink-0" style={getTeamDotStyle(award.teamId)} />
+                            <span>{award.teamName}</span>
+                          </div>
+                        </div>
+                      </div>
+                      {pStats && (
+                        <div className="grid grid-cols-4 gap-1.5 pt-2.5 border-t border-zinc-800/80 text-center">
+                          <div><div className="text-xs font-black font-mono text-white">{pStats.gp}</div><div className="text-[9px] text-gray-500 font-bold uppercase">{isFr ? 'PJ' : 'GP'}</div></div>
+                          <div><div className="text-xs font-black font-mono text-white">{pStats.goals}</div><div className="text-[9px] text-gray-500 font-bold uppercase">{isFr ? 'B' : 'G'}</div></div>
+                          <div><div className="text-xs font-black font-mono text-white">{pStats.assists}</div><div className="text-[9px] text-gray-500 font-bold uppercase">{isFr ? 'P' : 'A'}</div></div>
+                          <div><div className="text-xs font-black font-mono text-lime-400">{pStats.points}</div><div className="text-[9px] text-gray-500 font-bold uppercase">PTS</div></div>
+                        </div>
+                      )}
+                      {gStats && (
+                        <div className="grid grid-cols-4 gap-1.5 pt-2.5 border-t border-zinc-800/80 text-center">
+                          <div><div className="text-xs font-black font-mono text-white">{gStats.gp}</div><div className="text-[9px] text-gray-500 font-bold uppercase">{isFr ? 'PJ' : 'GP'}</div></div>
+                          <div><div className="text-xs font-black font-mono text-sky-300">{gStats.wins}</div><div className="text-[9px] text-gray-500 font-bold uppercase">{isFr ? 'V' : 'W'}</div></div>
+                          <div><div className="text-xs font-black font-mono text-white">{gStats.gaa.toFixed(2)}</div><div className="text-[9px] text-gray-500 font-bold uppercase">{isFr ? 'MOY' : 'GAA'}</div></div>
+                          <div><div className="text-xs font-black font-mono text-white">{gStats.cleanSheets}</div><div className="text-[9px] text-gray-500 font-bold uppercase">{isFr ? 'BL' : 'CS'}</div></div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Regular Season Standings Table */}
+            <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl overflow-hidden shadow-xl w-full max-w-full">
+              <div className="px-4 sm:px-6 py-3 border-b border-zinc-800 bg-[#080d09] flex items-center justify-between">
+                <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-gray-400">
+                  {isFr ? 'Classement de la Saison Régulière' : 'Regular Season Standings'}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                  {isFr ? '10 matchs' : '10 games'}
+                </span>
+              </div>
+              <div className="overflow-x-auto w-full max-w-full scrollbar-thin">
+                <table className="w-full text-left border-collapse sm:min-w-[560px]">
                 <thead>
                   <tr className="border-b border-zinc-800 bg-[#090f0a] text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-lime-400">
                     <th className="py-3 sm:py-4 px-2 sm:px-4 text-center w-8 sm:w-12">#</th>
@@ -420,6 +518,7 @@ export const SoccerStats: React.FC = () => {
               <span>N: Matchs Nuls (1 pt)</span>
               <span>D: Défaites (0 pt)</span>
               <span>DIFF: Différence de Buts</span>
+            </div>
             </div>
           </div>
         )}
